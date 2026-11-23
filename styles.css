@@ -27,6 +27,7 @@ section[id]{scroll-margin-top:1rem}
 .geo .plus{opacity:.5;background:linear-gradient(var(--ink),var(--ink)) center/100% 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 100% no-repeat}
 @keyframes geoFloat{to{transform:translate(18px,-26px) rotate(40deg)}}
 @keyframes geoSpin{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
 /* nav lateral */
 .side-nav{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:16px}
@@ -103,7 +104,16 @@ section[id]{scroll-margin-top:1rem}
 }
 .motion-toggle[data-paused] { border-color: var(--green); }
 /* Supera la especificidad de los atajos animation de los anillos. */
-:root:not(.motion-running) :is(.geo i, .orbit > div) { animation-play-state: paused; }
+:root:not(.motion-running) :is(.geo i, .orbit > div, .marquee ul) { animation-play-state: paused; }
+
+/* cinta de tecnologías */
+.marquee{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:var(--surface-a)}
+.marquee ul{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.marquee li{display:flex;align-items:center;gap:40px;padding-right:40px;font:600 clamp(1.1rem,2vw,1.6rem)/1 var(--display);white-space:nowrap}
+.marquee li:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--ink)}
+.marquee li::after{content:"";width:10px;height:10px;background:var(--green);transform:rotate(45deg)}
+.marquee li:nth-child(3n+1)::after{background:var(--blue)}
+.marquee li:nth-child(even)::after{border-radius:50%}
 
 /* proyectos */
 .projects{padding:90px 0 70px}
